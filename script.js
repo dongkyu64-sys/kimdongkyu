@@ -73,10 +73,13 @@ const COURSES = [
 ];
 
 /* 과정 카드 렌더링 */
-const grid = document.getElementById('courseGrid');
-function renderCourses(filter){
+// ▼ 홈 화면에 보여줄 대표 과정 (위 COURSES의 name과 똑같이 적으면 됩니다)
+const FEATURED = ["학점은행제", "사회복지사", "보육교사 · 장애영유아보육교사", "산업기사 · 기사", "심리상담사 (국가자격증)", "도서관 사서"];
+const homeGrid = document.getElementById('courseGrid');
+const allGrid = document.getElementById('allGrid');
+const allPanel = document.getElementById('allCourses');
+function renderCourses(grid, list){
   grid.innerHTML = '';
-  const list = COURSES.map((c,i)=>({c,i})).filter(o => filter==='all' || o.c.group===filter);
   list.forEach((o,k)=>{
     const c=o.c;
     const btn = document.createElement('button');
@@ -92,8 +95,11 @@ function renderCourses(filter){
     grid.appendChild(btn);
   });
 }
+function renderAll(filter){
+  renderCourses(allGrid, COURSES.map((c,i)=>({c,i})).filter(o => filter==='all' || o.c.group===filter));
+}
 // 카드 클릭 -> 모달 열기 (이벤트 위임)
-document.getElementById('courseGrid').addEventListener('click', e=>{
+function onCardClick(e){
   const card = e.target.closest('.course');
   if(!card) return;
   const c = COURSES[+card.dataset.idx];
@@ -104,24 +110,58 @@ document.getElementById('courseGrid').addEventListener('click', e=>{
   const m = document.getElementById('cmodal');
   m.classList.add('open');
   document.body.style.overflow='hidden';
-});
+}
+homeGrid.addEventListener('click', onCardClick);
+allGrid.addEventListener('click', onCardClick);
 function closeCmodal(){
   document.getElementById('cmodal').classList.remove('open');
-  document.body.style.overflow='';
+  // 전체 과정 창이 뒤에 열려 있으면 배경 스크롤은 계속 잠가 둠
+  document.body.style.overflow = allPanel.classList.contains('open') ? 'hidden' : '';
 }
 document.getElementById('cmodalClose').addEventListener('click', closeCmodal);
 document.getElementById('cmodalApply').addEventListener('click', closeCmodal);
 document.getElementById('cmodal').addEventListener('click', e=>{ if(e.target.id==='cmodal') closeCmodal(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.getElementById('cmodal').classList.contains('open')) closeCmodal(); });
-renderCourses('all');
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Escape') return;
+  if(document.getElementById('cmodal').classList.contains('open')) closeCmodal();
+  else if(allPanel.classList.contains('open')) closeAllCourses();
+});
+renderCourses(homeGrid, FEATURED.map(n=>COURSES.findIndex(c=>c.name===n)).filter(i=>i>=0).map(i=>({c:COURSES[i], i})));
+document.getElementById('courseCount').textContent = COURSES.length;
+
+/* 전체 과정 창: 주소의 #all-courses 로 열고 닫음 (휴대폰 뒤로가기로도 닫힘) */
+let openedInPage = false;
+function selectTab(btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll(btn.dataset.filter);
+  document.getElementById('allcBody').scrollTop = 0;
+}
+function syncAllCourses(){
+  const open = location.hash === '#all-courses';
+  if(open === allPanel.classList.contains('open')) return;
+  allPanel.classList.toggle('open', open);
+  closeCmodal();
+  if(open){
+    selectTab(document.querySelector('.tab[data-filter="all"]'));
+    document.getElementById('allcCard').focus({preventScroll:true});
+  }
+}
+function closeAllCourses(){
+  if(openedInPage){ openedInPage = false; history.back(); }
+  else { history.replaceState(null, '', location.pathname + location.search); syncAllCourses(); }
+}
+document.querySelectorAll('a[href="#all-courses"]').forEach(a=>a.addEventListener('click', ()=>{ openedInPage = true; }));
+window.addEventListener('hashchange', ()=>{ syncAllCourses(); if(location.hash !== '#all-courses') openedInPage = false; });
+document.getElementById('allcClose').addEventListener('click', closeAllCourses);
+allPanel.addEventListener('click', e=>{ if(e.target===allPanel) closeAllCourses(); });
+syncAllCourses();
 
 /* 탭 필터 */
 document.getElementById('tabs').addEventListener('click', e=>{
   const btn = e.target.closest('.tab');
   if(!btn) return;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  btn.classList.add('active');
-  renderCourses(btn.dataset.filter);
+  selectTab(btn);
 });
 
 /* =========================================================

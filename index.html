@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css?v=20261217d" />
 </head>
 <body>
 
@@ -37,7 +37,7 @@
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#why">학습관리</a>
       <a href="#reviews">합격후기</a>
-      <a href="#courses">과정안내</a>
+      <a href="#all-courses">과정안내</a>
     </nav>
     <a href="#apply" class="btn btn-cta-outline">상담신청</a>
     <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false">
@@ -49,7 +49,7 @@
 <div class="drawer" id="drawer">
   <a href="#why">학습 관리가 필요한 이유</a>
   <a href="#reviews">합격·취득 후기</a>
-  <a href="#courses">전체 과정 안내</a>
+  <a href="#all-courses">전체 과정 안내</a>
   <a href="#apply">무료 상담 신청</a>
   <a href="#apply" class="btn btn-cta-outline">상담신청</a>
 </div>
@@ -259,19 +259,13 @@
 <section class="section courses" id="courses">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">전체 과정 안내</span>
-      <h2 class="serif">어떤 과정이 맞을지 함께 찾아드릴게요</h2>
-      <p>관심 분야를 눌러 보세요. 카드를 클릭하면 상세 안내 페이지로 이동합니다.</p>
+      <span class="eyebrow">대표 과정 안내</span>
+      <h2 class="serif" style="word-break:keep-all">어떤 과정이 맞을지 함께 찾아드릴게요</h2>
+      <p style="word-break:keep-all">대표 과정을 먼저 모았습니다. 카드를 누르면 자세한 안내를 보실 수 있어요.</p>
     </div>
 
-    <div class="tabs" id="tabs" role="tablist">
-      <button class="tab active" data-filter="all" role="tab">전체</button>
-      <button class="tab" data-filter="degree" role="tab">진학·편입</button>
-      <button class="tab" data-filter="license" role="tab">자격증·기사</button>
-      <button class="tab" data-filter="etc" role="tab">스펙업·기타</button>
-    </div>
-
-    <div class="course-grid" id="courseGrid"><!-- JS로 렌더링 --></div>
+    <div class="course-grid" id="courseGrid"><!-- JS로 렌더링 (대표 과정) --></div>
+    <div class="courses-more"><a href="#all-courses" class="btn btn-cta-outline"><span>전체 과정 <span id="courseCount">15</span>개 보기</span></a></div>
   </div>
 </section>
 
@@ -375,6 +369,25 @@
 
 
 
+<!-- 전체 과정 창 (주소 뒤에 #all-courses 가 붙으면 열림) -->
+<div class="allc" id="allCourses" role="dialog" aria-modal="true" aria-labelledby="allcTitle">
+  <div class="allc-card" id="allcCard" tabindex="-1">
+    <div class="allc-head">
+      <h2 id="allcTitle">전체 과정 안내</h2>
+      <button type="button" class="cmodal-close" id="allcClose" aria-label="닫기">✕</button>
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab active" data-filter="all" role="tab">전체</button>
+        <button class="tab" data-filter="degree" role="tab">진학·편입</button>
+        <button class="tab" data-filter="license" role="tab">자격증·기사</button>
+        <button class="tab" data-filter="etc" role="tab">스펙업·기타</button>
+      </div>
+    </div>
+    <div class="allc-body" id="allcBody">
+      <div class="course-grid" id="allGrid"><!-- JS로 렌더링 (전체 과정) --></div>
+    </div>
+  </div>
+</div>
+
 <!-- 과정 안내 모달 -->
 <div class="cmodal" id="cmodal" role="dialog" aria-modal="true" aria-label="과정 안내">
   <div class="cmodal-card">
@@ -401,6 +414,6 @@
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
 </button>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261217d"></script>
 </body>
 </html>
