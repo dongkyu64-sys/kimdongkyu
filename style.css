@@ -265,7 +265,20 @@ img{max-width:100%;display:block}
 .case .ck svg{width:14px;height:14px}
 .rev-note{text-align:center;font-size:12.5px;color:var(--muted);margin:28px auto 0;max-width:680px;line-height:1.6}
 @media (max-width:920px){.rev-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.rev-grid{grid-template-columns:1fr}}
+.rev-tip,.lightbox-cap{display:none}
+/* 휴대폰: 3열로 작게 보여주고, 누르면 사진과 후기 글이 크게 열림 */
+@media (max-width:600px){
+  .rev-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .rev-tip{display:block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--gold-deep)!important}
+  .rev-card{padding:7px 7px 11px;gap:8px;border-radius:12px;cursor:pointer}
+  .rev-card:hover{transform:none}
+  .rev-card .proof{margin:0;padding:0;height:128px;border-width:1px;border-radius:8px;display:block}
+  .rev-card .proof img{height:100%;object-fit:cover;object-position:top}
+  .rev-card .quote{display:none}
+  .rev-card .who{border-top:none;padding:0 2px}
+  .rev-card .who b{font-size:13px}
+  .rev-card .who span{font-size:11.5px;line-height:1.4;word-break:keep-all}
+}
 
 /* ===================== 이력 배너 ===================== */
 .record{background:linear-gradient(150deg,var(--ink),var(--ink-2));color:#fff;text-align:center;position:relative;overflow:hidden}
@@ -324,6 +337,17 @@ img{max-width:100%;display:block}
 .lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:24px;font-weight:300;cursor:pointer;display:grid;place-items:center;transition:background .2s}
 .lightbox-close:hover{background:rgba(255,255,255,.22)}
 .lightbox-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.65);font-size:13px;letter-spacing:.02em;pointer-events:none}
+@media (max-width:600px){
+  .lightbox.open{display:block;overflow-y:auto;overscroll-behavior:contain;padding:72px 16px 32px}
+  .lightbox img{display:block;margin:0 auto;max-width:100%;max-height:56vh}
+  .lightbox-close{position:fixed;top:14px;right:14px;background:rgba(13,30,55,.85);z-index:1}
+  .lightbox-hint{display:none}
+  .lightbox-cap{display:block;background:#fff;border-radius:14px;padding:18px;margin-top:14px}
+  .lightbox-cap .quote{font-size:15.5px;line-height:1.7;color:#3c4854;word-break:keep-all}
+  .lightbox-cap .who{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+  .lightbox-cap .who b{display:block;font-size:15px;color:var(--text)}
+  .lightbox-cap .who span{font-size:13.5px;font-weight:600;color:var(--gold-deep)}
+}
 @keyframes lbfade{from{opacity:0}to{opacity:1}}
 @keyframes lbpop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 

@@ -4,12 +4,21 @@
 (function(){
   const lb=document.getElementById('lightbox');
   const lbImg=document.getElementById('lightboxImg');
-  document.querySelectorAll('.rev-card .proof img').forEach(img=>{
-    img.addEventListener('click', ()=>{
-      lbImg.src=img.src; lbImg.alt=img.alt||'';
-      lb.classList.add('open');
-      document.body.style.overflow='hidden';
-    });
+  const lbCap=document.getElementById('lightboxCap');
+  const phoneView=window.matchMedia('(max-width:600px)');
+  function open(card, img){
+    lbImg.src=img.src; lbImg.alt=img.alt||'';
+    // 후기 글과 이름 (휴대폰에서만 사진 아래에 표시)
+    lbCap.replaceChildren(...[...card.querySelectorAll('.quote, .who')].map(el=>el.cloneNode(true)));
+    lb.classList.add('open');
+    lb.scrollTop=0;
+    document.body.style.overflow='hidden';
+  }
+  document.querySelectorAll('.rev-card').forEach(card=>{
+    const img=card.querySelector('.proof img');
+    if(!img) return;
+    // 컴퓨터: 사진을 누를 때 / 휴대폰: 카드 아무 곳이나 누를 때
+    card.addEventListener('click', e=>{ if(phoneView.matches || e.target===img) open(card, img); });
   });
   function close(){
     lb.classList.remove('open');
